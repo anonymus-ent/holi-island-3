@@ -281,11 +281,18 @@
             <div class="flex justify-between gap-2"><span class="text-muted">Guest</span><span id="orderGuestDisplay" class="font-semibold text-ink text-right"></span></div>
             <div class="flex justify-between gap-2"><span class="text-muted">Selection</span><span id="orderSelectionDisplay" class="font-semibold text-ink text-right"></span></div>
           </div>
-          <a id="upiAppLink" href="#" class="w-full py-3 px-4 rounded-xl bg-ink hover:bg-gray-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
-            Pay via GPay / PhonePe / Paytm →
-          </a>
+
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-gray-700 text-center">Pay directly with your UPI app:</p>
+            <div class="grid grid-cols-3 gap-2">
+              <a id="gpayLink" href="#" class="py-2.5 px-2 rounded-xl bg-ink hover:bg-gray-800 text-white font-semibold text-xs text-center transition">GPay</a>
+              <a id="phonepeLink" href="#" class="py-2.5 px-2 rounded-xl bg-[#5F259F] hover:opacity-90 text-white font-semibold text-xs text-center transition">PhonePe</a>
+              <a id="paytmLink" href="#" class="py-2.5 px-2 rounded-xl bg-[#00BAF2] hover:opacity-90 text-white font-semibold text-xs text-center transition">Paytm</a>
+            </div>
+          </div>
+
           <div class="text-center border border-gray-200 rounded-xl p-5 bg-white">
-            <p class="text-xs font-medium text-muted mb-3">Scan with any UPI app</p>
+            <p class="text-xs font-medium text-muted mb-3">Or scan with any UPI app</p>
             <div id="upiQrBox" class="inline-block p-3 bg-white border border-gray-200 rounded-xl"></div>
             <div class="mt-4 flex items-center justify-center gap-2">
               <span id="upiIdText" class="px-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-xs font-mono font-semibold text-ink">6283264185@ptyes</span>
@@ -674,12 +681,18 @@
       if (phone.length < 10) return (err.textContent = "Please enter a valid 10-digit WhatsApp number.");
 
       currentOrder = { mode: activeTab, ref, name, phone, amount, summaryText };
-      const upiUri = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.payeeName)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(ref.replace("-", ""))}`;
+      const upiQuery = `pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.payeeName)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(ref.replace("-", ""))}`;
+      const upiUri = `upi://pay?${upiQuery}`;
+
       document.getElementById("orderRefDisplay").textContent = `#${ref}`;
       document.getElementById("orderAmountDisplay").textContent = `₹${amount.toLocaleString("en-IN")}`;
       document.getElementById("orderGuestDisplay").textContent = `${name} (${phone})`;
       document.getElementById("orderSelectionDisplay").textContent = summaryText;
-      document.getElementById("upiAppLink").href = upiUri;
+
+      document.getElementById("gpayLink").href = `tez://upi/pay?${upiQuery}`;
+      document.getElementById("phonepeLink").href = `phonepe://pay?${upiQuery}`;
+      document.getElementById("paytmLink").href = `paytmmp://pay?${upiQuery}`;
+
       document.getElementById("upiIdText").textContent = CONFIG.upiId;
       const qrBox = document.getElementById("upiQrBox"); qrBox.innerHTML = "";
       if (typeof QRCode !== "undefined") new QRCode(qrBox, { text: upiUri, width: 170, height: 170 });
