@@ -2,539 +2,713 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HOLI ISLAND 3 — Official Direct Tickets | Anonymus Entertainment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOLI ISLAND 3 — Tickets &amp; Table Reservations | Anonymus Entertainment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'] },
+          colors: {
+            surface: '#F6F7F9',
+            ink: '#111827',
+            muted: '#6B7280',
+            accent: '#E11D48',
+            'accent-hover': '#BE123C',
+            wa: '#059669',
+            'wa-hover': '#047857',
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg: #070510;
-      --card: rgba(18, 14, 34, 0.78);
-      --border: rgba(255, 255, 255, 0.14);
-      --pink: #ff2e88;
-      --gold: #ffb703;
-      --cyan: #00f5d4;
-      --purple: #9b5de5;
-      --wa: #25d366;
-      --text: #ffffff;
-      --muted: #b8c0d9;
-    }
-
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 16px 14px 54px;
-      overflow-x: hidden;
+    body { background-color: #F6F7F9; color: #111827; font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-shadow { box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.02); }
+    .holi-hero {
+      background: linear-gradient(125deg, #EC4899 0%, #F97316 34%, #FACC15 62%, #06B6D4 100%);
       position: relative;
-    }
-
-    /* Animated Holi Powder Aurora Background */
-    .aurora {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
       overflow: hidden;
+    }
+    .holi-hero::before,
+    .holi-hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(40px);
+      opacity: 0.45;
       pointer-events: none;
     }
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.42;
-      animation: drift 14s ease-in-out infinite alternate;
+    .holi-hero::before {
+      width: 220px;
+      height: 220px;
+      background: #A855F7;
+      top: -70px;
+      right: -30px;
     }
-    .orb1 { width: 280px; height: 280px; background: var(--pink); top: -60px; left: -80px; }
-    .orb2 { width: 320px; height: 320px; background: var(--purple); top: 22%; right: -110px; animation-duration: 18s; }
-    .orb3 { width: 260px; height: 260px; background: var(--cyan); bottom: -40px; left: 10%; animation-duration: 16s; opacity: 0.28; }
-    .orb4 { width: 200px; height: 200px; background: var(--gold); bottom: 25%; left: -60px; animation-duration: 12s; opacity: 0.25; }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, -28px) scale(1.18); }
-      100% { transform: translate(-25px, 40px) scale(0.95); }
+    .holi-hero::after {
+      width: 180px;
+      height: 180px;
+      background: #F43F5E;
+      bottom: -80px;
+      left: 20%;
     }
-
-    .wrap {
-      max-width: 460px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Hero Branding */
-    .hero { text-align: center; padding: 8px 0 18px; }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      font-weight: 800;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(10px);
-      margin-bottom: 10px;
-    }
-    .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-      animation: pulseDot 1.6s infinite;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.4); }
-    }
-
-    h1.title {
-      margin: 0;
-      font-size: 40px;
-      line-height: 1.02;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #ff2e88, #ffb703, #00f5d4, #9b5de5, #ff2e88);
-      background-size: 300% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: rainbowText 4.5s linear infinite;
-      filter: drop-shadow(0 0 22px rgba(255, 46, 136, 0.4));
-    }
-    @keyframes rainbowText {
-      to { background-position: 300% center; }
-    }
-    .sub {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 8px 0 12px;
-      font-weight: 500;
-    }
-    .fee-badge {
-      display: inline-block;
-      background: linear-gradient(90deg, rgba(255,46,136,0.22), rgba(255,183,3,0.22));
-      color: #ffd166;
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 14px;
-      margin-bottom: 16px;
-    }
-
-    /* Animated 3D Floating Island Image with Spinning Gradient Border */
-    .island-outer {
-      position: relative;
-      border-radius: 24px;
-      padding: 3px;
-      margin: 0 auto 18px;
-      background: linear-gradient(120deg, var(--pink), var(--gold), var(--cyan), var(--purple), var(--pink));
-      background-size: 300% 300%;
-      animation: floatIsland 4.2s ease-in-out infinite, borderFlow 4s linear infinite;
-      box-shadow: 0 20px 50px rgba(255, 46, 136, 0.35), 0 0 30px rgba(0, 245, 212, 0.22);
-    }
-    @keyframes borderFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    @keyframes floatIsland {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(0.6deg); }
-    }
-    .island-inner {
-      border-radius: 21px;
-      overflow: hidden;
-      background: #120e22;
-      position: relative;
-    }
-    .island-inner img {
-      width: 100%;
-      display: block;
-      object-fit: cover;
-      max-height: 290px;
-      transition: transform 0.6s ease;
-    }
-    .island-gloss {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
-      transform: translateX(-100%);
-      animation: glossSweep 5s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes glossSweep {
-      0%, 60% { transform: translateX(-120%); }
-      100% { transform: translateX(120%); }
-    }
-
-    /* Glass Card */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 14px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      animation: fadeUp 0.45s ease;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .step-label {
-      font-size: 11px;
-      color: var(--cyan);
-      margin-bottom: 10px;
-      display: block;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-    }
-
-    .tier {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.03);
-      border-radius: 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .tier:active { transform: scale(0.98); }
-    .tier.selected {
-      border-color: var(--pink);
-      background: linear-gradient(135deg, rgba(255,46,136,0.22), rgba(155,93,229,0.16));
-      box-shadow: 0 0 20px rgba(255, 46, 136, 0.25);
-    }
-    .tier-name { font-weight: 800; font-size: 15.5px; }
-    .tier-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .tier-price { font-weight: 900; color: var(--gold); font-size: 18px; }
-
-    .qty-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 12px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-    .qty-ctrl { display: flex; align-items: center; gap: 14px; }
-    .qty-btn {
-      width: 36px; height: 36px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.06);
-      color: #fff; font-size: 20px; font-weight: 700; cursor: pointer;
-    }
-    .total-box {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 20px; font-weight: 900; margin: 16px 0 4px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 183, 3, 0.1);
-      border: 1px solid rgba(255, 183, 3, 0.25);
-    }
-
-    input[type="text"], input[type="tel"] {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(7, 5, 16, 0.72);
-      color: #fff;
-      font-size: 15px;
-      margin-bottom: 12px;
-      outline: none;
-    }
-    input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
-    }
-
-    .btn {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 14px;
-      font-size: 15.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      margin-top: 10px;
-      transition: transform 0.15s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: linear-gradient(90deg, #ff2e88, #ff7b00, #ff2e88);
-      background-size: 200% auto;
-      color: #fff;
-      box-shadow: 0 10px 26px rgba(255, 46, 136, 0.38);
-      animation: btnGlow 3s linear infinite;
-    }
-    @keyframes btnGlow {
-      to { background-position: 200% center; }
-    }
-    .btn-upi {
-      background: linear-gradient(135deg, #00f5d4, #22c55e);
-      color: #042f2e;
-      box-shadow: 0 10px 24px rgba(0, 245, 212, 0.28);
-    }
-    .btn-wa {
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #fff;
-      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.35);
-    }
-    .btn-ghost {
-      background: rgba(255,255,255,0.06);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.16);
-    }
-
-    .hidden { display: none !important; }
-    .center { text-align: center; }
-    .qr-wrap {
-      background: #fff;
-      padding: 14px;
-      border-radius: 16px;
-      display: inline-block;
-      margin: 10px auto;
-      box-shadow: 0 0 28px rgba(255,255,255,0.18);
-    }
-    .pass-id {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--gold);
-      margin: 4px 0;
-    }
-    .note { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
-    .err { color: #ff6b9d; font-size: 13px; margin-top: 6px; min-height: 18px; font-weight: 600; }
-    .divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 16px 0; }
+    .map-node { cursor: pointer; transition: transform 0.14s ease, filter 0.14s ease; }
+    .map-node:hover:not(.is-booked) { filter: brightness(0.95) drop-shadow(0 2px 4px rgba(17, 24, 39, 0.2)); }
+    .map-node.is-selected .node-shape { fill: #E11D48 !important; stroke: #FFFFFF !important; stroke-width: 2.5px !important; }
+    .map-node.is-selected text { fill: #FFFFFF !important; font-weight: 800 !important; }
+    .map-node.is-booked { cursor: not-allowed; opacity: 0.52; }
+    .map-node.is-booked .node-shape { fill: #E5E7EB !important; stroke: #9CA3AF !important; }
+    .map-node.is-booked text { fill: #6B7280 !important; text-decoration: line-through; }
+    .map-node.is-dimmed { opacity: 0.28; }
   </style>
 </head>
-<body>
-  <div class="aurora">
-    <div class="orb orb1"></div>
-    <div class="orb orb2"></div>
-    <div class="orb orb3"></div>
-    <div class="orb orb4"></div>
-  </div>
+<body class="min-h-screen flex flex-col">
 
-  <div class="wrap">
-    <div class="hero">
-      <div class="brand-pill"><span class="dot"></span> Anonymus Entertainment Presents</div>
-      <h1 class="title">HOLI ISLAND 3</h1>
-      <p class="sub">Heavenscape Mohali, Sector 85 • Mon, Mar 22, 2027</p>
-      <span class="fee-badge">⚡ 0% Platform Fee • Instant WhatsApp Ticket</span>
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-[1060px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center">
+        <img
+          src="logo.png"
+          alt="Anonymus Entertainment"
+          class="h-10 sm:h-11 w-auto object-contain"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
+        />
+        <span id="logoFallback" class="hidden font-bold text-sm sm:text-base tracking-tight text-ink uppercase">Anonymus Entertainment</span>
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium whitespace-nowrap">
+        <span>0% Platform Fee • Direct Booking</span>
+      </div>
+    </div>
+  </header>
 
-      <!-- 3D Floating Animated Island Image -->
-      <div class="island-outer" id="islandOuter">
-        <div class="island-inner">
-          <img id="islandImg" src="holi-island.jpg" alt="Holi Island 3 at Heavenscape Mohali" />
-          <div class="island-gloss"></div>
+  <main class="max-w-[1060px] w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+    <section class="bg-white border border-gray-200 rounded-2xl overflow-hidden card-shadow mb-6">
+      <div class="holi-hero px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm border border-white/30 text-white text-xs font-medium mb-2.5">
+            <span>🎨 Direct Official Box Office</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-sm">HOLI ISLAND 3</h1>
+          <p class="text-sm text-white/95 font-medium mt-1 drop-shadow-sm">Monday, March 22, 2027 • 11:00 AM onwards</p>
+        </div>
+        <div class="relative z-10 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-black/25 backdrop-blur-sm text-white text-xs font-semibold border border-white/25">🌈 Holi Vibes</span>
+          <span class="px-3 py-1 rounded-full bg-black/25 backdrop-blur-sm text-white text-xs font-semibold border border-white/25">Pool Party</span>
+          <span class="px-3 py-1 rounded-full bg-black/25 backdrop-blur-sm text-white text-xs font-semibold border border-white/25">Live DJ</span>
+          <span class="px-3 py-1 rounded-full bg-black/25 backdrop-blur-sm text-white text-xs font-semibold border border-white/25">VIP Tables</span>
         </div>
       </div>
-    </div>
-
-    <!-- STEP 1: Select Pass & Details -->
-    <div id="step1" class="card">
-      <span class="step-label">1. Select Your Pass</span>
-      <div id="tiersContainer"></div>
-
-      <div class="qty-row">
-        <span style="font-weight:700;">Quantity</span>
-        <div class="qty-ctrl">
-          <button class="qty-btn" type="button" onclick="changeQty(-1)">−</button>
-          <span id="qtyVal" style="font-size:18px;font-weight:900;min-width:22px;text-align:center;">1</span>
-          <button class="qty-btn" type="button" onclick="changeQty(1)">+</button>
+      <div class="px-6 py-3.5 sm:px-8 flex flex-wrap items-center justify-between gap-3 bg-white text-sm text-gray-600">
+        <span class="font-medium text-ink">📍 Heavenscape Mohali, Sector 85</span>
+        <div class="flex items-center gap-4 text-xs text-muted">
+          <span>Full Redeemable Coupons</span>
+          <span class="hidden sm:inline">•</span>
+          <span class="hidden sm:inline">Instant QR via WhatsApp</span>
         </div>
       </div>
+    </section>
 
-      <div class="total-box">
-        <span style="font-size:15px;color:var(--muted);font-weight:700;">Total Payable</span>
-        <span id="totalAmt" style="color:var(--gold);">₹0</span>
+    <div id="step1View" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="bg-gray-100 p-1 rounded-xl border border-gray-200 grid grid-cols-2 gap-1">
+          <button type="button" id="tabPasses" onclick="switchTab('passes')" class="py-2.5 px-4 rounded-lg text-sm font-semibold transition-all bg-white text-ink shadow-sm border border-gray-200/80 cursor-pointer">Entry Passes</button>
+          <button type="button" id="tabTables" onclick="switchTab('tables')" class="py-2.5 px-4 rounded-lg text-sm font-semibold transition-all text-muted hover:text-ink border border-transparent cursor-pointer">Table Reservations</button>
+        </div>
+
+        <section id="passesPanel" class="bg-white border border-gray-200 rounded-2xl card-shadow overflow-hidden">
+          <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-ink">Select Entry Passes</h2>
+              <p class="text-xs text-muted mt-0.5">Choose your preferred pass category and quantity</p>
+            </div>
+            <span class="text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">Selling Fast</span>
+          </div>
+          <div id="passesList" class="divide-y divide-gray-100"></div>
+        </section>
+
+        <section id="tablesPanel" class="hidden bg-white border border-gray-200 rounded-2xl card-shadow p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-ink">Heavenscape Interactive Floor Plan</h2>
+              <p class="text-xs text-muted mt-0.5">Click any table on the map to see price &amp; reserve</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-medium text-gray-600">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-700/40"></span>Available</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-accent"></span>Selected</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gray-200 border border-gray-400"></span>Booked</span>
+            </div>
+          </div>
+
+          <div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden border border-gray-300 bg-[#EFE9DF] shadow-inner">
+            <img id="bgFloorImg" src="table-layout.jpg" alt="Heavenscape Mohali Floor Plan" class="hidden absolute inset-0 w-full h-full object-fill pointer-events-none select-none" />
+            <svg id="floorPlanSvg" viewBox="0 0 600 800" class="relative z-10 w-full h-full block select-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="courtyardTile" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="24" height="24" fill="#EFE4D2" />
+                  <path d="M24 0 L0 0 0 24" fill="none" stroke="#E2D3BC" stroke-width="1" />
+                </pattern>
+                <pattern id="woodDeck" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="12" fill="#A67C52" />
+                  <line x1="0" y1="0" x2="0" y2="12" stroke="#8C643E" stroke-width="1" />
+                </pattern>
+                <pattern id="woodDeckHoriz" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="12" fill="#9E734A" />
+                  <line x1="0" y1="0" x2="12" y2="0" stroke="#845C36" stroke-width="1" />
+                </pattern>
+                <pattern id="checkerPatio" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <rect width="8" height="8" fill="#F8FAFC" />
+                  <rect x="8" width="8" height="8" fill="#334155" />
+                  <rect y="8" width="8" height="8" fill="#334155" />
+                  <rect x="8" y="8" width="8" height="8" fill="#F8FAFC" />
+                </pattern>
+              </defs>
+
+              <g id="svgArchLayer">
+                <rect width="600" height="800" fill="url(#courtyardTile)" />
+                <rect x="8" y="8" width="584" height="784" fill="none" stroke="#374151" stroke-width="3" />
+                <path d="M10 10 L178 10 C172 52 152 72 152 96 C152 128 190 165 182 225 C174 285 110 315 10 322 Z" fill="url(#woodDeck)" stroke="#5C4028" stroke-width="2" />
+                <path d="M10 322 C110 315 174 285 182 225 C190 165 152 128 152 96 C152 72 172 52 178 10" fill="none" stroke="#E5E7EB" stroke-width="5" />
+                <text x="90" y="160" fill="#FFFBEB" font-size="13" font-weight="800" text-anchor="middle">UPPER</text>
+                <text x="90" y="176" fill="#FFFBEB" font-size="13" font-weight="800" text-anchor="middle">TERRACE</text>
+                <text x="90" y="191" fill="#FDE68A" font-size="11" font-weight="700" text-anchor="middle">(LEFT)</text>
+                <path d="M10 322 C110 315 174 285 182 225 C194 235 224 252 228 292 C232 340 198 395 105 426 L10 426 Z" fill="#8B633F" stroke="#4A321D" stroke-width="2" />
+                <text x="112" y="446" fill="#1F2937" font-size="12" font-weight="800" text-anchor="middle">LOWER DECK</text>
+                <text x="26" y="495" fill="#1F2937" font-size="10.5" font-weight="800">← MAIN</text>
+                <text x="26" y="509" fill="#1F2937" font-size="10.5" font-weight="800">ENTRANCE</text>
+                <rect x="366" y="10" width="224" height="120" fill="url(#woodDeckHoriz)" stroke="#4B5563" stroke-width="2" />
+                <text x="478" y="68" fill="#FFFBEB" font-size="12" font-weight="800" text-anchor="middle">UPPER TERRACE (RIGHT)</text>
+                <rect x="366" y="130" width="224" height="114" fill="#F3EFE6" stroke="#6B7280" stroke-width="1.5" />
+                <text x="466" y="189" fill="#374151" font-size="9.5" font-weight="800" text-anchor="middle">INDOOR SITTING AREA</text>
+                <rect x="562" y="142" width="20" height="86" rx="3" fill="#D1C4B0" stroke="#78716C" stroke-width="1.2" />
+                <path d="M298 258 L588 258 L588 532 L455 532 C345 532 252 465 260 360 C264 318 282 288 298 258 Z" fill="#659B5E" stroke="#3D6B37" stroke-width="2" />
+                <text x="415" y="420" fill="#ECFDF5" font-size="22" font-weight="800" text-anchor="middle">GA</text>
+                <path d="M296 276 C268 312 246 358 258 418 C272 488 338 542 448 546 L588 546" fill="none" stroke="#38BDF8" stroke-width="18" stroke-linecap="round" />
+                <g transform="translate(330, 260)">
+                  <circle cx="0" cy="0" r="54" fill="#D8CEBE" stroke="#9CA3AF" stroke-width="1.5" />
+                  <circle cx="0" cy="0" r="36" fill="#4B5563" stroke="#1F2937" stroke-width="2" />
+                  <text x="0" y="5" fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle">BAR</text>
+                </g>
+                <g transform="translate(526, 368)">
+                  <rect width="58" height="92" rx="4" fill="#374151" stroke="#111827" stroke-width="2" />
+                  <text x="29" y="42" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle">DJ</text>
+                  <text x="29" y="56" fill="#E5E7EB" font-size="9.5" font-weight="700" text-anchor="middle">STAGE</text>
+                </g>
+                <path d="M214 788 C196 710 210 605 276 588 C332 574 420 572 486 588 L486 788 Z" fill="url(#checkerPatio)" stroke="#334155" stroke-width="2" />
+                <path d="M276 704 C282 678 332 670 368 686 C400 700 434 694 438 722 C442 752 406 766 368 762 C328 758 270 742 276 704 Z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="4" />
+                <text x="358" y="728" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">POOL</text>
+              </g>
+              <g id="svgTablesLayer"></g>
+            </svg>
+          </div>
+
+          <div class="mt-4">
+            <div id="zonePills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <div id="tableDetailsPanel" class="hidden mt-4 p-4 rounded-xl bg-gray-50 border border-gray-200">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span id="tdZone" class="text-[11px] font-semibold uppercase tracking-wider text-accent">Zone</span>
+                <h3 id="tdName" class="text-lg font-bold text-ink mt-0.5">VIP 2</h3>
+              </div>
+              <div class="text-right">
+                <div id="tdPrice" class="text-lg font-bold text-ink tabular-nums">₹35,000</div>
+                <div class="text-[11px] text-muted">Full Redeemable Cover</div>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-gray-200 space-y-1.5 text-xs text-gray-700">
+              <div id="tdCapacity" class="font-semibold text-ink"></div>
+              <div id="tdInclusions" class="text-gray-600 leading-relaxed"></div>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <hr class="divider" />
-
-      <span class="step-label">2. Guest Details (For Ticket)</span>
-      <input type="text" id="buyerName" placeholder="Full Name" />
-      <input type="tel" id="buyerPhone" placeholder="10-digit WhatsApp Number" maxlength="10" />
-
-      <button class="btn btn-primary" type="button" onclick="goToPayment()">Proceed to Direct UPI Payment →</button>
-      <div id="step1Err" class="err"></div>
-      <p class="note center">Pay directly to Anonymus Entertainment's UPI. Send your payment confirmation on WhatsApp to receive your official entry QR pass.</p>
+      <aside class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="bg-white border border-gray-200 rounded-2xl card-shadow p-5 sm:p-6">
+          <h2 class="text-base font-bold text-ink mb-4">Order Summary</h2>
+          <div id="summaryItems" class="space-y-2.5 text-sm min-h-[48px]"></div>
+          <div class="my-4 border-t border-gray-100 space-y-2 pt-3 text-sm">
+            <div class="flex justify-between text-gray-600"><span>Subtotal</span><span id="summarySubtotal" class="font-medium text-ink tabular-nums">₹0</span></div>
+            <div class="flex justify-between text-gray-600"><span>Platform Fee</span><span class="font-semibold text-emerald-600">₹0 (Free)</span></div>
+          </div>
+          <div class="pt-3 border-t border-gray-200 flex items-center justify-between mb-5">
+            <span class="text-sm font-semibold text-ink">Total Payable</span>
+            <span id="summaryTotal" class="text-xl font-extrabold text-ink tabular-nums">₹0</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label for="guestName" class="block text-xs font-semibold text-gray-700 mb-1">Full Name</label>
+              <input type="text" id="guestName" placeholder="e.g. Rohan Sharma" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label for="guestPhone" class="block text-xs font-semibold text-gray-700 mb-1">WhatsApp Number (10 digits)</label>
+              <input type="tel" id="guestPhone" maxlength="10" placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-accent tabular-nums" />
+            </div>
+          </div>
+          <div id="step1Error" class="text-xs font-medium text-accent mt-2.5 min-h-[16px]"></div>
+          <button type="button" onclick="proceedToPayment()" class="w-full mt-2 py-3 px-4 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-sm transition cursor-pointer">
+            Proceed to UPI Payment
+          </button>
+          <p class="text-[11px] text-muted text-center mt-3">Pay directly to Anonymus Entertainment's UPI. Receive your official QR pass on WhatsApp.</p>
+        </div>
+      </aside>
     </div>
 
-    <!-- STEP 2: Pay via UPI & Send on WhatsApp -->
-    <div id="step2" class="card hidden">
-      <div class="center">
-        <span class="step-label" style="margin-bottom:4px;">Order Reference</span>
-        <div id="orderRef" class="pass-id">#HI3-1042</div>
-        <div id="orderSummary" style="font-size:14px;color:var(--muted);margin-bottom:12px;"></div>
+    <section id="step2View" class="hidden max-w-[560px] mx-auto">
+      <div class="bg-white border border-gray-200 rounded-2xl card-shadow overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between gap-4 bg-gray-50/70">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Order Reference</span>
+            <div id="orderRefDisplay" class="text-2xl font-extrabold text-ink tabular-nums mt-0.5">#HI3-1042</div>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Amount Due</span>
+            <div id="orderAmountDisplay" class="text-2xl font-extrabold text-accent tabular-nums mt-0.5">₹0</div>
+          </div>
+        </div>
+        <div class="p-6 space-y-6">
+          <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 text-sm space-y-1.5">
+            <div class="flex justify-between gap-2"><span class="text-muted">Guest</span><span id="orderGuestDisplay" class="font-semibold text-ink text-right"></span></div>
+            <div class="flex justify-between gap-2"><span class="text-muted">Selection</span><span id="orderSelectionDisplay" class="font-semibold text-ink text-right"></span></div>
+          </div>
+          <a id="upiAppLink" href="#" class="w-full py-3 px-4 rounded-xl bg-ink hover:bg-gray-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+            Pay via GPay / PhonePe / Paytm →
+          </a>
+          <div class="text-center border border-gray-200 rounded-xl p-5 bg-white">
+            <p class="text-xs font-medium text-muted mb-3">Scan with any UPI app</p>
+            <div id="upiQrBox" class="inline-block p-3 bg-white border border-gray-200 rounded-xl"></div>
+            <div class="mt-4 flex items-center justify-center gap-2">
+              <span id="upiIdText" class="px-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-xs font-mono font-semibold text-ink">6283264185@ptyes</span>
+              <button type="button" onclick="copyUpiId()" id="copyBtn" class="px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-ink cursor-pointer">Copy</button>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-gray-100 space-y-3">
+            <div>
+              <label for="utrInput" class="block text-xs font-semibold text-gray-700 mb-1">Enter 12-Digit UTR / UPI Ref No.</label>
+              <input type="text" id="utrInput" maxlength="22" placeholder="e.g. 408219384756" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-sm tabular-nums" />
+            </div>
+            <div id="step2Error" class="text-xs font-medium text-accent min-h-[16px]"></div>
+            <button type="button" onclick="confirmOnWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-wa hover:bg-wa-hover text-white font-semibold text-sm transition cursor-pointer">
+              Confirm &amp; Send on WhatsApp
+            </button>
+            <button type="button" onclick="editSelection()" class="w-full py-2.5 px-4 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-semibold text-sm cursor-pointer">
+              ← Edit Selection
+            </button>
+          </div>
+        </div>
       </div>
-
-      <a id="upiDeepLink" class="btn btn-upi" href="#">Pay Now via GPay / PhonePe / Paytm</a>
-
-      <div class="center" style="margin-top:14px;">
-        <div class="note">Paying from another phone or desktop? Scan this QR:</div>
-        <div class="qr-wrap"><div id="upiQrBox"></div></div>
-        <div class="note">UPI ID: <strong id="upiIdText" style="color:#fff;"></strong></div>
-      </div>
-
-      <hr class="divider" />
-
-      <span class="step-label">3. Get Your Ticket on WhatsApp</span>
-      <input type="text" id="utrInput" placeholder="Enter 12-digit UTR / UPI Ref No." maxlength="22" />
-      <button class="btn btn-wa" type="button" onclick="sendWhatsAppOrder()">📲 Send Details on WhatsApp for Ticket</button>
-      <div id="step2Err" class="err"></div>
-      <p class="note center">Tapping the button opens WhatsApp with your full order & UTR pre-filled. Our team verifies your payment and sends your scannable QR ticket right in chat.</p>
-
-      <button class="btn btn-ghost" type="button" onclick="backToStep1()">← Edit Pass / Details</button>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
-    const EVENT_CONFIG = {
+    const CONFIG = {
       eventName: "HOLI ISLAND 3",
       upiId: "6283264185@ptyes",
       payeeName: "Anonymus Entertainment",
       whatsappNumber: "916283264185"
     };
 
-    const TICKET_TIERS = [
-      { id: "stag", name: "Early Bird Stag", desc: "Single Entry • Gate Pass", price: 699 },
-      { id: "couple", name: "Early Bird Couple", desc: "2 Guests • Couple Entry", price: 1199 },
-      { id: "vip", name: "VIP Lounge Pass", desc: "Priority Entry • VIP Zone", price: 1999 }
+    const SHEET_URLS = {
+      passesCsv: "https://docs.google.com/spreadsheets/d/1-wzr3xfl5w-3-hILXPwPBpSOx-ZjzCpSWxjjetHixAA/gviz/tq?tqx=out:csv&sheet=Passes",
+      zonesCsv: "https://docs.google.com/spreadsheets/d/1-wzr3xfl5w-3-hILXPwPBpSOx-ZjzCpSWxjjetHixAA/gviz/tq?tqx=out:csv&sheet=Table_Zones",
+      statusCsv: "https://docs.google.com/spreadsheets/d/1-wzr3xfl5w-3-hILXPwPBpSOx-ZjzCpSWxjjetHixAA/gviz/tq?tqx=out:csv&sheet=Tables_Status"
+    };
+
+    let PASSES = [
+      { id: "stag_male", name: "Stag Male", desc: "Entry valid for one person only • Access to general area • Full redeemable coupons", price: 699, qty: 0 },
+      { id: "stag_female", name: "Stag Female", desc: "Entry valid for one person only • Access to general area • Full redeemable coupons", price: 499, qty: 0 },
+      { id: "couple", name: "Couple", desc: "Entry valid for two guests (1 male + 1 female) • Access to general area • Full redeemable coupons", price: 1199, qty: 0 }
     ];
 
-    // Auto-fallback image extensions if user saved as .png or .jpeg
-    const imgEl = document.getElementById("islandImg");
-    const tryExts = ["holi-island.jpg", "holi-island.png", "holi-island.jpeg", "holi-island.JPG", "holi-island.PNG"];
-    let extIdx = 0;
-    imgEl.onerror = () => {
-      extIdx++;
-      if (extIdx < tryExts.length) {
-        imgEl.src = tryExts[extIdx];
-      } else {
-        document.getElementById("islandOuter").style.display = "none";
+    let BOOKED_TABLES = [];
+
+    let ZONES = {
+      all: { label: "All Zones" },
+      pavilion: {
+        label: "VIP Pavilion",
+        pax: "13–15 pax",
+        price: 150000,
+        includes: "Exclusive covered space • Private access next to pool • Custom name board • Personal waiter & bouncer • Full ₹1,50,000 redeemable coupons",
+        fill: "#F5F5F4", stroke: "#57534E", text: "#1C1917"
+      },
+      vip_ps: {
+        label: "VIP PS",
+        pax: "10 pax",
+        price: 100000,
+        includes: "Exclusive elevated space • Private access next to pool & DJ console • Custom name board • Personal waiter & bouncer • Full ₹1,00,000 redeemable coupons",
+        fill: "#D6C5B3", stroke: "#5C4028", text: "#3E2816"
+      },
+      vip_left: {
+        label: "Upper Deck (L)",
+        pax: "4–5 pax (4 chairs)",
+        price: 35000,
+        includes: "Private rooftop access • Waiter service • Full ₹35,000 redeemable coupons",
+        fill: "#FDE68A", stroke: "#92400E", text: "#78350F"
+      },
+      vip_right: {
+        label: "Upper Deck (R)",
+        pax: "4–5 pax (4 chairs)",
+        price: 35000,
+        includes: "Private rooftop access • Waiter service • Full ₹35,000 redeemable coupons",
+        fill: "#FDE68A", stroke: "#92400E", text: "#78350F"
+      },
+      lower_deck: {
+        label: "Lower Deck",
+        pax: "4–5 pax (4 chairs)",
+        price: 25000,
+        includes: "Seating table • Waiter service • Full ₹25,000 redeemable coupons",
+        fill: "#BFDBFE", stroke: "#1E40AF", text: "#1E3A8A"
+      },
+      indoor: {
+        label: "Indoor Sitting",
+        pax: "4–5 pax (4 chairs)",
+        price: 25000,
+        includes: "Reserved indoor seating • Waiter service • Private Indoor Bar • Full ₹25,000 redeemable coupons",
+        fill: "#FED7AA", stroke: "#9A3412", text: "#7C2D12"
+      },
+      standing: {
+        label: "Standing (S1–S10)",
+        pax: "4 pax",
+        price: 15000,
+        includes: "Standing table • No waiter service • Full ₹15,000 redeemable coupons",
+        fill: "#E9D5FF", stroke: "#6B21A8", text: "#581C87"
+      },
+      bridge: {
+        label: "Standing (B1–B10)",
+        pax: "4 pax",
+        price: 15000,
+        includes: "Standing table • No waiter service • Full ₹15,000 redeemable coupons",
+        fill: "#A7F3D0", stroke: "#065F46", text: "#064E3B"
+      },
+      pool: {
+        label: "Poolside (P1–P4)",
+        pax: "4 pax",
+        price: 15000,
+        includes: "Poolside standing table • No waiter service • Full ₹15,000 redeemable coupons",
+        fill: "#E0F2FE", stroke: "#0369A1", text: "#0C4A6E"
       }
     };
 
-    let selectedTier = TICKET_TIERS[0];
-    let qty = 1;
-    let currentRef = "";
-    let buyerName = "";
-    let buyerPhone = "";
+    const FLOOR_TABLES = [
+      { id: "VIP 6",  zone: "vip_left", x: 48,  y: 52,  r: 17 },
+      { id: "VIP 5",  zone: "vip_left", x: 112, y: 44,  r: 17 },
+      { id: "VIP 4",  zone: "vip_left", x: 144, y: 92,  r: 17 },
+      { id: "VIP 7",  zone: "vip_left", x: 48,  y: 112, r: 17 },
+      { id: "VIP 3",  zone: "vip_left", x: 162, y: 152, r: 17 },
+      { id: "VIP 8",  zone: "vip_left", x: 44,  y: 174, r: 17 },
+      { id: "VIP 2",  zone: "vip_left", x: 146, y: 214, r: 17 },
+      { id: "VIP 9",  zone: "vip_left", x: 46,  y: 232, r: 17 },
+      { id: "VIP 1",  zone: "vip_left", x: 110, y: 266, r: 17 },
+      { id: "VIP 10", zone: "vip_left", x: 44,  y: 288, r: 17 },
+      { id: "LD 7",  zone: "lower_deck", x: 204, y: 262, r: 15 },
+      { id: "LD 6",  zone: "lower_deck", x: 204, y: 298, r: 15 },
+      { id: "LD 5",  zone: "lower_deck", x: 196, y: 334, r: 15 },
+      { id: "LD 4",  zone: "lower_deck", x: 180, y: 368, r: 15 },
+      { id: "LD 3",  zone: "lower_deck", x: 154, y: 392, r: 15 },
+      { id: "LD 2",  zone: "lower_deck", x: 120, y: 404, r: 15 },
+      { id: "LD 1",  zone: "lower_deck", x: 84,  y: 406, r: 15 },
+      { id: "LD 8",  zone: "lower_deck", x: 164, y: 320, r: 15 },
+      { id: "LD 9",  zone: "lower_deck", x: 128, y: 348, r: 15 },
+      { id: "LD 10", zone: "lower_deck", x: 92,  y: 366, r: 15 },
+      { id: "S10", zone: "standing", x: 204, y: 128, r: 12 },
+      { id: "S9",  zone: "standing", x: 224, y: 170, r: 12 },
+      { id: "S8",  zone: "standing", x: 238, y: 212, r: 12 },
+      { id: "S7",  zone: "standing", x: 248, y: 254, r: 12 },
+      { id: "S5",  zone: "standing", x: 244, y: 296, r: 12 },
+      { id: "S6",  zone: "standing", x: 232, y: 336, r: 12 },
+      { id: "S4",  zone: "standing", x: 214, y: 374, r: 12 },
+      { id: "S3",  zone: "standing", x: 188, y: 408, r: 12 },
+      { id: "S2",  zone: "standing", x: 160, y: 432, r: 12 },
+      { id: "S1",  zone: "standing", x: 126, y: 444, r: 12 },
+      { id: "B1",  zone: "bridge", x: 268, y: 322, r: 11.5 },
+      { id: "B2",  zone: "bridge", x: 252, y: 350, r: 11.5 },
+      { id: "B3",  zone: "bridge", x: 240, y: 378, r: 11.5 },
+      { id: "B4",  zone: "bridge", x: 232, y: 408, r: 11.5 },
+      { id: "B5",  zone: "bridge", x: 236, y: 440, r: 11.5 },
+      { id: "B6",  zone: "bridge", x: 248, y: 470, r: 11.5 },
+      { id: "B7",  zone: "bridge", x: 264, y: 498, r: 11.5 },
+      { id: "B8",  zone: "bridge", x: 284, y: 524, r: 11.5 },
+      { id: "B9",  zone: "bridge", x: 308, y: 544, r: 11.5 },
+      { id: "B10", zone: "bridge", x: 336, y: 558, r: 11.5 },
+      { id: "VIP 15", zone: "vip_right", x: 392, y: 36,  r: 16 },
+      { id: "VIP 14", zone: "vip_right", x: 435, y: 36,  r: 16 },
+      { id: "VIP 13", zone: "vip_right", x: 478, y: 36,  r: 16 },
+      { id: "VIP 12", zone: "vip_right", x: 521, y: 36,  r: 16 },
+      { id: "VIP 11", zone: "vip_right", x: 564, y: 36,  r: 16 },
+      { id: "VIP 16", zone: "vip_right", x: 392, y: 102, r: 16 },
+      { id: "VIP 17", zone: "vip_right", x: 435, y: 102, r: 16 },
+      { id: "VIP 18", zone: "vip_right", x: 478, y: 102, r: 16 },
+      { id: "VIP 19", zone: "vip_right", x: 521, y: 102, r: 16 },
+      { id: "VIP 20", zone: "vip_right", x: 564, y: 102, r: 16 },
+      { id: "IN 5",  zone: "indoor", x: 392, y: 158, r: 14 },
+      { id: "IN 4",  zone: "indoor", x: 429, y: 158, r: 14 },
+      { id: "IN 3",  zone: "indoor", x: 466, y: 158, r: 14 },
+      { id: "IN 2",  zone: "indoor", x: 503, y: 158, r: 14 },
+      { id: "IN 1",  zone: "indoor", x: 540, y: 158, r: 14 },
+      { id: "IN 6",  zone: "indoor", x: 392, y: 218, r: 14 },
+      { id: "IN 7",  zone: "indoor", x: 429, y: 218, r: 14 },
+      { id: "IN 8",  zone: "indoor", x: 466, y: 218, r: 14 },
+      { id: "IN 9",  zone: "indoor", x: 503, y: 218, r: 14 },
+      { id: "IN 10", zone: "indoor", x: 540, y: 218, r: 14 },
+      { id: "P1", zone: "pool", x: 266, y: 650, r: 18 },
+      { id: "P2", zone: "pool", x: 326, y: 626, r: 18 },
+      { id: "P3", zone: "pool", x: 394, y: 632, r: 18 },
+      { id: "P4", zone: "pool", x: 446, y: 668, r: 18 },
+      { id: "VIP PAVILION", zone: "pavilion", type: "rect", x: 18, y: 584, w: 162, h: 196, rx: 12 },
+      { id: "VIP PS", zone: "vip_ps", type: "rect", x: 494, y: 584, w: 94, h: 196, rx: 10 }
+    ];
 
-    function renderTiers() {
-      const box = document.getElementById("tiersContainer");
-      box.innerHTML = "";
-      TICKET_TIERS.forEach((t, idx) => {
-        const el = document.createElement("div");
-        el.className = "tier" + (t.id === selectedTier.id ? " selected" : "");
-        el.onclick = () => {
-          selectedTier = TICKET_TIERS[idx];
-          renderTiers();
-          updateTotal();
-        };
-        el.innerHTML = `
-          <div>
-            <div class="tier-name">${t.name}</div>
-            <div class="tier-desc">${t.desc}</div>
+    let activeTab = "passes";
+    let filterZone = "all";
+    let selectedTableId = null;
+    let currentOrder = null;
+
+    (function tryLoadFloorBackdrop() {
+      const img = document.getElementById("bgFloorImg");
+      const archLayer = document.getElementById("svgArchLayer");
+      img.onload = () => { img.classList.remove("hidden"); archLayer.style.opacity = "0"; renderFloorTables(); };
+      img.onerror = () => { img.classList.add("hidden"); archLayer.style.opacity = "1"; };
+    })();
+
+    async function loadFromGoogleSheets() {
+      const parseCSV = text => text.trim().split(/\r?\n/).slice(1).map(r => r.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(c => c.replace(/^"|"$/g, "").trim()));
+      try {
+        if (SHEET_URLS.passesCsv) {
+          const rows = parseCSV(await (await fetch(SHEET_URLS.passesCsv)).text());
+          PASSES = rows.filter(r => (r[4] || "YES").toUpperCase() === "YES").map(r => ({
+            id: r[0], name: r[1], desc: r[2], price: Number(r[3].replace(/[^0-9]/g, "")) || 0, qty: 0
+          }));
+        }
+        if (SHEET_URLS.zonesCsv) {
+          const rows = parseCSV(await (await fetch(SHEET_URLS.zonesCsv)).text());
+          rows.forEach(r => {
+            if (ZONES[r[0]]) {
+              ZONES[r[0]].label = r[1];
+              ZONES[r[0]].price = Number(r[2].replace(/[^0-9]/g, "")) || ZONES[r[0]].price;
+              ZONES[r[0]].pax = r[3];
+              ZONES[r[0]].includes = r[4];
+            }
+          });
+        }
+        if (SHEET_URLS.statusCsv) {
+          const rows = parseCSV(await (await fetch(SHEET_URLS.statusCsv)).text());
+          BOOKED_TABLES = rows.filter(r => (r[2] || "").toUpperCase() === "BOOKED").map(r => r[0]);
+        }
+      } catch (e) { console.warn("Using built-in fallback data."); }
+      renderPasses(); renderZonePills(); renderFloorTables(); updateOrderSummary();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("tabPasses").className = tab === "passes"
+        ? "py-2.5 px-4 rounded-lg text-sm font-semibold transition-all bg-white text-ink shadow-sm border border-gray-200/80 cursor-pointer"
+        : "py-2.5 px-4 rounded-lg text-sm font-semibold transition-all text-muted hover:text-ink border border-transparent cursor-pointer";
+      document.getElementById("tabTables").className = tab === "tables"
+        ? "py-2.5 px-4 rounded-lg text-sm font-semibold transition-all bg-white text-ink shadow-sm border border-gray-200/80 cursor-pointer"
+        : "py-2.5 px-4 rounded-lg text-sm font-semibold transition-all text-muted hover:text-ink border border-transparent cursor-pointer";
+      document.getElementById("passesPanel").classList.toggle("hidden", tab !== "passes");
+      document.getElementById("tablesPanel").classList.toggle("hidden", tab !== "tables");
+      updateOrderSummary();
+    }
+
+    function renderPasses() {
+      const container = document.getElementById("passesList");
+      container.innerHTML = "";
+      PASSES.forEach((p, idx) => {
+        const bullets = (p.desc || "")
+          .split(/\s*•\s*|\r?\n/)
+          .map(line => line.trim())
+          .filter(Boolean)
+          .map(line => `<li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold leading-tight">✓</span><span>${line}</span></li>`)
+          .join("");
+
+        const row = document.createElement("div");
+        row.className = "px-5 py-4 flex items-start justify-between gap-4";
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="font-semibold text-sm text-ink">${p.name}</div>
+            <ul class="text-xs text-muted mt-1.5 space-y-1">${bullets}</ul>
+            <div class="text-sm font-bold text-ink mt-2 tabular-nums">₹${p.price.toLocaleString("en-IN")}</div>
           </div>
-          <div class="tier-price">₹${t.price}</div>
-        `;
-        box.appendChild(el);
+          <div class="flex items-center gap-2 shrink-0 pt-1">
+            <button type="button" onclick="updatePassQty(${idx},-1)" class="w-8 h-8 rounded-lg border border-gray-300 bg-white text-ink font-semibold cursor-pointer">−</button>
+            <span class="w-6 text-center text-sm font-semibold tabular-nums">${p.qty}</span>
+            <button type="button" onclick="updatePassQty(${idx},1)" class="w-8 h-8 rounded-lg border border-gray-300 bg-white text-ink font-semibold cursor-pointer">+</button>
+          </div>`;
+        container.appendChild(row);
       });
-      updateTotal();
     }
 
-    function changeQty(delta) {
-      qty = Math.max(1, Math.min(10, qty + delta));
-      document.getElementById("qtyVal").textContent = qty;
-      updateTotal();
+    function updatePassQty(idx, delta) {
+      PASSES[idx].qty = Math.max(0, Math.min(10, PASSES[idx].qty + delta));
+      renderPasses(); updateOrderSummary();
     }
 
-    function updateTotal() {
-      document.getElementById("totalAmt").textContent = "₹" + (selectedTier.price * qty);
+    function renderZonePills() {
+      const container = document.getElementById("zonePills");
+      container.innerHTML = "";
+      Object.entries(ZONES).forEach(([key, z]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = key === filterZone
+          ? "px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-ink text-white border border-ink cursor-pointer"
+          : "px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-gray-600 border border-gray-200 cursor-pointer";
+        btn.textContent = z.label;
+        btn.onclick = () => { filterZone = key; renderZonePills(); renderFloorTables(); };
+        container.appendChild(btn);
+      });
     }
 
-    function goToPayment() {
-      const err = document.getElementById("step1Err");
-      err.textContent = "";
-      buyerName = document.getElementById("buyerName").value.trim();
-      buyerPhone = document.getElementById("buyerPhone").value.replace(/\D/g, "");
+    function renderFloorTables() {
+      const layer = document.getElementById("svgTablesLayer");
+      layer.innerHTML = "";
+      const NS = "http://www.w3.org/2000/svg";
+      FLOOR_TABLES.forEach(t => {
+        const z = ZONES[t.zone];
+        const isBooked = BOOKED_TABLES.includes(t.id);
+        const isSelected = selectedTableId === t.id;
+        const g = document.createElementNS(NS, "g");
+        g.setAttribute("class", `map-node${isBooked ? " is-booked" : ""}${isSelected ? " is-selected" : ""}${filterZone !== "all" && filterZone !== t.zone ? " is-dimmed" : ""}`);
+        if (t.type === "rect") {
+          const r = document.createElementNS(NS, "rect");
+          r.setAttribute("class", "node-shape");
+          r.setAttribute("x", t.x); r.setAttribute("y", t.y); r.setAttribute("width", t.w); r.setAttribute("height", t.h); r.setAttribute("rx", t.rx);
+          r.setAttribute("fill", z.fill); r.setAttribute("stroke", z.stroke); r.setAttribute("stroke-width", "2"); r.setAttribute("fill-opacity", "0.92");
+          g.appendChild(r);
+          const lbl = document.createElementNS(NS, "text");
+          lbl.setAttribute("x", t.x + t.w / 2); lbl.setAttribute("y", t.y + t.h / 2 - 4); lbl.setAttribute("text-anchor", "middle");
+          lbl.setAttribute("fill", z.text); lbl.setAttribute("font-size", "12"); lbl.setAttribute("font-weight", "800"); lbl.textContent = t.id;
+          g.appendChild(lbl);
+          const sub = document.createElementNS(NS, "text");
+          sub.setAttribute("x", t.x + t.w / 2); sub.setAttribute("y", t.y + t.h / 2 + 14); sub.setAttribute("text-anchor", "middle");
+          sub.setAttribute("fill", z.text); sub.setAttribute("font-size", "9.5"); sub.setAttribute("font-weight", "700");
+          sub.textContent = `₹${(z.price / 1000).toFixed(0)}k`;
+          g.appendChild(sub);
+        } else {
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("class", "node-shape");
+          c.setAttribute("cx", t.x); c.setAttribute("cy", t.y); c.setAttribute("r", t.r);
+          c.setAttribute("fill", z.fill); c.setAttribute("stroke", z.stroke); c.setAttribute("stroke-width", "1.6");
+          g.appendChild(c);
+          const txt = document.createElementNS(NS, "text");
+          txt.setAttribute("x", t.x); txt.setAttribute("y", t.y + 3); txt.setAttribute("text-anchor", "middle");
+          txt.setAttribute("fill", z.text); txt.setAttribute("font-size", t.r <= 12 ? "7.2" : "8"); txt.setAttribute("font-weight", "800"); txt.textContent = t.id;
+          g.appendChild(txt);
+        }
+        if (!isBooked) {
+          g.addEventListener("click", () => {
+            selectedTableId = selectedTableId === t.id ? null : t.id;
+            renderFloorTables(); renderTableDetails(); updateOrderSummary();
+          });
+        }
+        layer.appendChild(g);
+      });
+    }
 
-      if (!buyerName) return (err.textContent = "Please enter your full name.");
-      if (buyerPhone.length < 10) return (err.textContent = "Please enter a valid 10-digit WhatsApp number.");
+    function renderTableDetails() {
+      const panel = document.getElementById("tableDetailsPanel");
+      if (!selectedTableId) return panel.classList.add("hidden");
+      const tbl = FLOOR_TABLES.find(t => t.id === selectedTableId);
+      const z = ZONES[tbl.zone];
+      panel.classList.remove("hidden");
+      document.getElementById("tdZone").textContent = z.label;
+      document.getElementById("tdName").textContent = tbl.id;
+      document.getElementById("tdPrice").textContent = `₹${z.price.toLocaleString("en-IN")}`;
+      document.getElementById("tdCapacity").textContent = `Capacity: ${z.pax}`;
+      document.getElementById("tdInclusions").textContent = z.includes;
+    }
 
-      const amount = selectedTier.price * qty;
-      currentRef = "HI3-" + Math.floor(1000 + Math.random() * 9000);
+    function updateOrderSummary() {
+      const box = document.getElementById("summaryItems");
+      let total = 0, html = "";
+      if (activeTab === "passes") {
+        const chosen = PASSES.filter(p => p.qty > 0);
+        if (!chosen.length) html = `<p class="text-muted text-sm italic">Select one or more entry passes.</p>`;
+        else chosen.forEach(p => {
+          const lt = p.price * p.qty; total += lt;
+          html += `<div class="flex justify-between"><span>${p.name} × ${p.qty}</span><span class="font-semibold tabular-nums">₹${lt.toLocaleString("en-IN")}</span></div>`;
+        });
+      } else {
+        if (!selectedTableId) html = `<p class="text-muted text-sm italic">Click any table on the floor plan to select.</p>`;
+        else {
+          const tbl = FLOOR_TABLES.find(t => t.id === selectedTableId);
+          const z = ZONES[tbl.zone];
+          total = z.price;
+          html = `<div class="flex justify-between gap-2"><div><div class="font-semibold text-ink">Table ${tbl.id}</div><div class="text-xs text-muted">${z.label} • ${z.pax}</div></div><span class="font-semibold tabular-nums">₹${z.price.toLocaleString("en-IN")}</span></div>`;
+        }
+      }
+      box.innerHTML = html;
+      document.getElementById("summarySubtotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+      document.getElementById("summaryTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+    }
 
-      const upiUri =
-        `upi://pay?pa=${encodeURIComponent(EVENT_CONFIG.upiId)}` +
-        `&pn=${encodeURIComponent(EVENT_CONFIG.payeeName)}` +
-        `&am=${amount.toFixed(2)}` +
-        `&cu=INR` +
-        `&tn=${encodeURIComponent(currentRef.replace("-", ""))}`;
+    function proceedToPayment() {
+      const err = document.getElementById("step1Error"); err.textContent = "";
+      const name = document.getElementById("guestName").value.trim();
+      const phone = document.getElementById("guestPhone").value.replace(/\D/g, "");
+      let amount = 0, summaryText = "", ref = "";
+      if (activeTab === "passes") {
+        const chosen = PASSES.filter(p => p.qty > 0);
+        if (!chosen.length) return (err.textContent = "Please select at least 1 pass.");
+        amount = chosen.reduce((s, p) => s + p.price * p.qty, 0);
+        summaryText = chosen.map(p => `${p.name} × ${p.qty}`).join(", ");
+        ref = "HI3-" + Math.floor(1000 + Math.random() * 9000);
+      } else {
+        if (!selectedTableId) return (err.textContent = "Please click an available table on the map.");
+        const tbl = FLOOR_TABLES.find(t => t.id === selectedTableId);
+        const z = ZONES[tbl.zone];
+        amount = z.price; summaryText = `Table ${tbl.id} (${z.label})`;
+        ref = "HI3-T" + Math.floor(100 + Math.random() * 900);
+      }
+      if (!name) return (err.textContent = "Please enter your full name.");
+      if (phone.length < 10) return (err.textContent = "Please enter a valid 10-digit WhatsApp number.");
 
-      document.getElementById("orderRef").textContent = `#${currentRef}`;
-      document.getElementById("orderSummary").textContent = `${selectedTier.name} × ${qty} • ₹${amount}`;
-      document.getElementById("upiDeepLink").href = upiUri;
-      document.getElementById("upiIdText").textContent = EVENT_CONFIG.upiId;
-
-      document.getElementById("upiQrBox").innerHTML = "";
-      new QRCode(document.getElementById("upiQrBox"), { text: upiUri, width: 175, height: 175 });
-
-      document.getElementById("step1").classList.add("hidden");
-      document.getElementById("step2").classList.remove("hidden");
+      currentOrder = { mode: activeTab, ref, name, phone, amount, summaryText };
+      const upiUri = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.payeeName)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(ref.replace("-", ""))}`;
+      document.getElementById("orderRefDisplay").textContent = `#${ref}`;
+      document.getElementById("orderAmountDisplay").textContent = `₹${amount.toLocaleString("en-IN")}`;
+      document.getElementById("orderGuestDisplay").textContent = `${name} (${phone})`;
+      document.getElementById("orderSelectionDisplay").textContent = summaryText;
+      document.getElementById("upiAppLink").href = upiUri;
+      document.getElementById("upiIdText").textContent = CONFIG.upiId;
+      const qrBox = document.getElementById("upiQrBox"); qrBox.innerHTML = "";
+      if (typeof QRCode !== "undefined") new QRCode(qrBox, { text: upiUri, width: 170, height: 170 });
+      document.getElementById("step1View").classList.add("hidden");
+      document.getElementById("step2View").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function sendWhatsAppOrder() {
-      const err = document.getElementById("step2Err");
-      err.textContent = "";
+    function copyUpiId() {
+      navigator.clipboard?.writeText(CONFIG.upiId);
+      const btn = document.getElementById("copyBtn"); btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = "Copy", 1800);
+    }
+
+    function confirmOnWhatsApp() {
+      const err = document.getElementById("step2Error"); err.textContent = "";
       const utr = document.getElementById("utrInput").value.trim().replace(/\s+/g, "");
-      if (utr.length < 8) return (err.textContent = "Please enter your 12-digit UTR / UPI Ref number first.");
-
-      const amount = selectedTier.price * qty;
-      const msg =
-        `🎉 *HOLI ISLAND 3 — TICKET ORDER*\n` +
-        `Ref: *#${currentRef}*\n` +
-        `Name: ${buyerName}\n` +
-        `WhatsApp: ${buyerPhone}\n` +
-        `Pass: ${selectedTier.name} × ${qty}\n` +
-        `Amount Paid: *₹${amount}*\n` +
-        `UTR / Ref No: *${utr}*\n\n` +
-        `Please verify my payment and send my official QR entry pass!`;
-
-      const waUrl = `https://wa.me/${EVENT_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, "_blank");
+      if (utr.length < 8) return (err.textContent = "Please enter your valid 12-digit UTR / UPI Ref number.");
+      const heading = currentOrder.mode === "tables" ? "HOLI ISLAND 3 — TABLE RESERVATION" : "HOLI ISLAND 3 — ENTRY PASS ORDER";
+      const msg = `*${heading}*\nOrder Ref: *#${currentOrder.ref}*\nName: ${currentOrder.name}\nWhatsApp: ${currentOrder.phone}\nSelection: ${currentOrder.summaryText}\nAmount Paid: *₹${currentOrder.amount.toLocaleString("en-IN")}*\nUTR / Ref No: *${utr}*\n\nPlease verify my payment and send my official QR pass.`;
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
 
-    function backToStep1() {
-      document.getElementById("step2").classList.add("hidden");
-      document.getElementById("step1").classList.remove("hidden");
+    function editSelection() {
+      document.getElementById("step2View").classList.add("hidden");
+      document.getElementById("step1View").classList.remove("hidden");
     }
 
-    renderTiers();
+    loadFromGoogleSheets();
   </script>
 </body>
 </html>
